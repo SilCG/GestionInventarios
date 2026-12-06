@@ -45,11 +45,20 @@ public class Main {
                     case 5:
                         tienda.mostrarCola();
                         break;
+                    case 6:
+                        agregarUbicacion();
+                        break;
+                    case 7:
+                        agregarConexion();
+                        break;
+                    case 8:
+                        tienda.getMapa().mostrarMapa();
+                        break;
                     case 0:
                         System.out.println("Gracias por utilizar el sistema. Hasta luego.");
                         break;
                     default:
-                        System.out.println("Opción inválida. Seleccione un número entre 0 y 5.");
+                        System.out.println("Opción inválida. Seleccione un número entre 0 y 8.");
                 }
             } while (opcion != 0);
         } catch (NoSuchElementException e) {
@@ -65,6 +74,9 @@ public class Main {
         System.out.println("3. Atender al siguiente cliente");
         System.out.println("4. Ver inventario disponible");
         System.out.println("5. Ver cola de clientes");
+        System.out.println("6. Agregar ubicación al mapa");
+        System.out.println("7. Agregar conexión entre ubicaciones");
+        System.out.println("8. Ver mapa de entregas");
         System.out.println("0. Salir");
     }
 
@@ -121,7 +133,11 @@ public class Main {
 
         String nombre = leerTexto("Nombre del cliente: ");
         int prioridad = leerPrioridad();
-        Cliente cliente = new Cliente(nombre, prioridad);
+        tienda.getMapa().mostrarMapa();
+        System.out.println("Puede usar una ubicación existente o escribir una nueva.");
+        System.out.println("Las nuevas ubicaciones necesitan una conexión antes de atender al cliente.");
+        String ubicacion = leerTexto("Ubicación del cliente (Tienda para retiro en tienda): ");
+        Cliente cliente = new Cliente(nombre, prioridad, ubicacion);
 
         if (!llenarCarrito(cliente)) {
             System.out.println("Ingreso de cliente cancelado.");
@@ -175,6 +191,46 @@ public class Main {
     private void atenderSiguiente() {
         System.out.println("\n--- Atender al siguiente cliente ---");
         tienda.atenderSiguiente();
+    }
+
+    // Opciones del mapa: las conexiones son bidireccionales y las distancias se expresan en km.
+    private void agregarUbicacion() {
+        System.out.println("\n--- Agregar ubicación ---");
+        String nombre = leerTexto("Nombre de la ubicación: ");
+        if (tienda.getMapa().insertarVertice(nombre)) {
+            System.out.println("Ubicación agregada. Registre una conexión para habilitar entregas.");
+        } else {
+            System.out.println("La ubicación ya existe en el mapa.");
+        }
+    }
+
+    private void agregarConexion() {
+        System.out.println("\n--- Agregar conexión ---");
+        tienda.getMapa().mostrarMapa();
+        String origen = leerTexto("Ubicación de origen: ");
+        String destino = leerTexto("Ubicación de destino: ");
+        double distancia = leerDistancia();
+        try {
+            tienda.getMapa().insertarArista(origen, destino, distancia);
+            System.out.println("Conexión agregada en ambas direcciones.");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private double leerDistancia() {
+        while (true) {
+            String texto = leerLinea("Distancia en km: ");
+            try {
+                double distancia = Double.parseDouble(texto.replace(',', '.'));
+                if (Double.isFinite(distancia) && distancia > 0) {
+                    return distancia;
+                }
+            } catch (NumberFormatException e) {
+                // Solicitar de nuevo si el dato no es numérico.
+            }
+            System.out.println("Ingrese una distancia finita mayor que 0 (puede usar punto o coma decimal).");
+        }
     }
 
     private int leerPrioridad() {

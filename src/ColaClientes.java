@@ -3,9 +3,19 @@ public class ColaClientes {
     // Atributos
     private NodoCliente frente;
     private int tamanioActual;
+    private final Grafo mapa;
 
     // Constructor
     public ColaClientes(){
+        this(new Grafo());
+    }
+
+    // Comparte el mapa de la tienda para registrar automáticamente cada ubicación al encolar.
+    public ColaClientes(Grafo mapa) {
+        if (mapa == null) {
+            throw new IllegalArgumentException("La cola requiere un mapa de ubicaciones.");
+        }
+        this.mapa = mapa;
         frente = null; // la cola tiene que nacer vacía
         tamanioActual = 0;
     }
@@ -26,6 +36,7 @@ public class ColaClientes {
             System.out.println("\nNo se puede insertar un cliente vacío.\n");
             return;
         }
+        mapa.insertarVertice(cliente.getUbicacion()); // no duplica ubicaciones existentes
         NodoCliente nuevoNodo = new NodoCliente(cliente);
 
         // Caso 1: la cola está vacía o el nuevo tiene MÁS prioridad que el del frente

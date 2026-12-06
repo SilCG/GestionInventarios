@@ -10,6 +10,8 @@ public class Tienda {
 
     // Atributos
     private final String nombre;
+    private final String ubicacion;
+    private final Grafo mapa; // mapa compartido con la cola para registrar ubicaciones
     private final ArbolProductos inventario; // inventario de productos (árbol binario de búsqueda)
     private final ColaClientes colaClientes; // clientes en espera (cola de prioridad)
 
@@ -17,12 +19,22 @@ public class Tienda {
     public Tienda(String nombre) {
         this.nombre = nombre;
         this.inventario = new ArbolProductos();
-        this.colaClientes = new ColaClientes();
+        this.ubicacion = Grafo.UBICACION_TIENDA;
+        this.mapa = Grafo.crearMapaPrecargado();
+        this.colaClientes = new ColaClientes(mapa);
     }
 
     // Getters
     public String getNombre() {
         return nombre;
+    }
+
+    public String getUbicacion() {
+        return ubicacion;
+    }
+
+    public Grafo getMapa() {
+        return mapa;
     }
 
     // Operaciones del inventario

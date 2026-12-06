@@ -8,19 +8,29 @@ public class Cliente {
     // Atributos
     private String nombre;
     private int prioridad;
+    private final String ubicacion; // ubicación de entrega registrada en el mapa
     private final ListaProductos carrito; // carrito personal del cliente
     private int cantidadProductosCarrito; // cuántos productos distintos tiene el carrito
 
     // Constructor
     public Cliente(String nombre, int prioridad) {
+        this(nombre, prioridad, Grafo.UBICACION_TIENDA);
+    }
+
+    // El menú solicita siempre una ubicación; el constructor anterior permite retiro en tienda.
+    public Cliente(String nombre, int prioridad, String ubicacion) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre del cliente no puede quedar vacío.");
         }
         if (!esPrioridadValida(prioridad)) {
             throw new IllegalArgumentException("La prioridad debe ser 1 (básico), 2 (afiliado) o 3 (premium).");
         }
+        if (ubicacion == null || ubicacion.trim().isEmpty()) {
+            throw new IllegalArgumentException("La ubicación del cliente no puede quedar vacía.");
+        }
         this.nombre = nombre.trim();
         this.prioridad = prioridad;
+        this.ubicacion = ubicacion.trim();
         this.carrito = new ListaProductos(); // el carrito nace vacío
         this.cantidadProductosCarrito = 0;
     }
@@ -32,6 +42,10 @@ public class Cliente {
 
     public int getPrioridad() {
         return prioridad;
+    }
+
+    public String getUbicacion() {
+        return ubicacion;
     }
 
     public ListaProductos getCarrito() {
@@ -111,6 +125,6 @@ public class Cliente {
     @Override
     public String toString() {
         return nombre + " (" + getTipo() + ", prioridad " + prioridad + ") - "
-                + cantidadProductosCarrito + " producto(s) en el carrito";
+                + cantidadProductosCarrito + " producto(s) en el carrito - Ubicación: " + ubicacion;
     }
 }

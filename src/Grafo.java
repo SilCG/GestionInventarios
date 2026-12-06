@@ -225,4 +225,60 @@ public class Grafo {
 
         return mapa;
     }
+
+    // 9. Camino más corto entre dos ubicaciones (algoritmo de Dijkstra).
+    // Devuelve una Ruta con el camino y la distancia total, o null si alguna no existe o no hay camino.
+    public Ruta caminoMasCorto(String origen, String destino) {
+        int inicio = indiceDe(origen);
+        int fin = indiceDe(destino);
+        if (inicio == -1 || fin == -1) {
+            return null; // eso quiero decir que alguna de las ubicaciones no se encuentran en el mapa.
+        }
+
+        int n = getCantidadVertices();
+        double[] distancias = new double[n];   // mejor distancia conocida desde el origen
+        int[] anteriores = new int[n];         // de qué vértice se llegó a cada uno (-1 = ninguno)
+        boolean[] visitados = new boolean[n];  // vértices con distancia ya definitiva
+
+        // Al inicio ningún vértice es alcanzable, excepto el origen (distancia 0)
+        for (int i = 0; i < n; i++) {
+            distancias[i] = Double.MAX_VALUE; // "infinito"
+            anteriores[i] = -1;
+        }
+        distancias[inicio] = 0;
+
+        for (int paso = 0; paso < n; paso++) {
+            // Elegir el vértice no visitado con la menor distancia
+            int actual = -1;
+            for (int i = 0; i < n; i++) {
+                if (!visitados[i] && (actual == -1 || distancias[i] < distancias[actual])) {
+                    actual = i;
+                }
+            }
+            if (distancias[actual] == Double.MAX_VALUE) {
+                break; // los que quedan no son alcanzables desde el origen
+            }
+            visitados[actual] = true;
+
+            // Relajar las aristas: ver si pasar por "actual" acorta el camino hacia cada vecino
+            for (Arista arista : getVertice(actual).getAristas()) {
+                int vecino = indiceDe(arista.getDestino().getNombre());
+                double nuevaDistancia = distancias[actual] + arista.getDistancia();
+                if (!visitados[vecino] && nuevaDistancia < distancias[vecino]) {
+                    distancias[vecino] = nuevaDistancia;
+                    anteriores[vecino] = actual; // se llega al vecino desde "actual"
+                }
+            }
+        }
+        if (distancias[fin] == Double.MAX_VALUE){
+            return null; // No existe camino entre las 2 ubicaciones
+        }
+
+        // Reconstruir el camino desde el destino hacia atrás, siguiendo los anteriores
+        ArrayList<String> camino = new ArrayList<>();
+        for (int i = fin; i != -1; i = anteriores[i]) {
+            camino.add(0, getVertice(i).getNombre()); // se agrega al inicio para que quede en orden
+        }
+        return new Ruta(camino, distancias[fin]);
+    }
 }

@@ -105,13 +105,42 @@ public class Tienda {
         colaClientes.mostrarCola();
     }
 
-    // Atiende al cliente de mayor prioridad (el frente de la cola) e imprime su factura
+    // Atiende al cliente de mayor prioridad (el frente de la cola), siempre que su ubicación
+    // esté conectada con la de la Tienda. Si lo está, imprime su factura y la ruta de entrega
+    // más corta (Dijkstra). Si no, el cliente se queda en la cola y se explica cómo resolverlo.
+    // Devuelve el cliente atendido, o null si no se pudo atender a nadie.
     public Cliente atenderSiguiente() {
-        Cliente cliente = colaClientes.remover(); // si la cola está vacía, remover() avisa y devuelve null
-        if (cliente != null) {
-            imprimirFactura(cliente);
+        Cliente cliente = colaClientes.verFrente(); // se consulta SIN sacarlo de la cola
+        if (cliente == null) {
+            return null; // la cola está vacía; verFrente() ya mostró el aviso
         }
+
+        // Verificación: debe existir algún camino entre la Tienda y la ubicación del cliente
+        if (!mapa.estaConectado(ubicacion, cliente.getUbicacion())) {
+            System.out.println("\nNo se puede atender a " + cliente.getNombre() + ": su ubicación ("
+                    + cliente.getUbicacion() + ") no está conectada con la Tienda (" + ubicacion + ").");
+            System.out.println("Agregue una conexión (arista) hacia esa ubicación desde el menú e intente de nuevo.");
+            return null; // el cliente sigue en la cola, en la misma posición
+        }
+
+        colaClientes.remover(); // ahora sí se saca de la cola
+        imprimirFactura(cliente);
+        imprimirRuta(cliente);
         return cliente;
+    }
+
+    // Imprime el camino más corto desde la Tienda hasta el cliente y su distancia total
+    private void imprimirRuta(Cliente cliente) {
+        Ruta ruta = mapa.caminoMasCorto(ubicacion, cliente.getUbicacion());
+        System.out.println("RUTA DE ENTREGA (camino más corto - Dijkstra)");
+        if (ruta.getCamino().size() == 1) {
+            // Caso límite: el cliente está en la misma ubicación que la Tienda
+            System.out.println("El cliente se encuentra en la misma ubicación que la Tienda. Distancia: 0.0 km");
+        } else {
+            System.out.println("Camino: " + String.join(" -> ", ruta.getCamino()));
+            System.out.printf("Distancia total: %.1f km%n", ruta.getDistanciaTotal());
+        }
+        System.out.println("=====================================================================");
     }
 
     // Imprime la factura del carrito del cliente, con subtotal por producto y total acumulado

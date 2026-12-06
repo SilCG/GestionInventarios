@@ -72,8 +72,8 @@ public class Grafo {
         if (verticeOrigen == verticeDestino) {
             throw new IllegalArgumentException("No se puede conectar una ubicación consigo misma.");
         }
-        if (distancia <= 0) {
-            throw new IllegalArgumentException("La distancia debe ser mayor que cero (no se aceptan distancias negativas).");
+        if (!Double.isFinite(distancia) || distancia <= 0) {
+            throw new IllegalArgumentException("La distancia debe ser finita y mayor que cero.");
         }
         if (verticeOrigen.esAdyacenteA(verticeDestino)) {
             throw new IllegalArgumentException("Ya existe una conexión entre \"" + verticeOrigen.getNombre()

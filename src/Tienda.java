@@ -135,15 +135,19 @@ public class Tienda {
             return null; // el cliente sigue en la cola, en la misma posición
         }
 
+        Ruta ruta = mapa.caminoMasCorto(ubicacion, cliente.getUbicacion());
+        if (ruta == null) {
+            System.out.println("No se pudo calcular la ruta: la distancia total supera el rango permitido.");
+            return null; // conserva al cliente si la suma de distancias no se puede representar
+        }
         colaClientes.remover(); // ahora sí se saca de la cola
         imprimirFactura(cliente);
-        imprimirRuta(cliente);
+        imprimirRuta(ruta);
         return cliente;
     }
 
     // Imprime el camino más corto desde la Tienda hasta el cliente y su distancia total
-    private void imprimirRuta(Cliente cliente) {
-        Ruta ruta = mapa.caminoMasCorto(ubicacion, cliente.getUbicacion());
+    private void imprimirRuta(Ruta ruta) {
         System.out.println("RUTA DE ENTREGA (camino más corto - Dijkstra)");
         if (ruta.getCamino().size() == 1) {
             // Caso límite: el cliente está en la misma ubicación que la Tienda

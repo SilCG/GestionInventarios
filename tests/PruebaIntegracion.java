@@ -42,6 +42,12 @@ public class PruebaIntegracion {
         mapa.insertarArista("Tienda", "Aislada", 2.5);
         verificar(mapa.estaConectado("Aislada", "Tienda"), "Conexión nueva bidireccional");
         rechazar(() -> new Cliente("Ana", 1, " "), "Ubicación obligatoria");
+        Grafo extremo = new Grafo();
+        extremo.insertarVertice("A");
+        extremo.insertarVertice("B");
+        extremo.insertarArista("A", "B", Double.MAX_VALUE);
+        verificar(extremo.caminoMasCorto("A", "B").getDistanciaTotal() == Double.MAX_VALUE,
+                "Acepta la mayor distancia finita representable");
     }
 
     private static void probarColaYAtencion() {

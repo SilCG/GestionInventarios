@@ -102,9 +102,9 @@ java -cp build PruebaIntegracion
 java -cp build PruebaClientes
 ```
 
-La suite de integración realiza 43 comprobaciones de mapa inicial, rutas, cola,
+La suite de integración realiza 44 comprobaciones de mapa inicial, rutas, cola,
 registro automático de ubicaciones, validaciones y flujos del menú. Termina con
-`OK: 43 comprobaciones de integración.`; un incumplimiento genera `AssertionError`.
+`OK: 44 comprobaciones de integración.`; un incumplimiento genera `AssertionError`.
 `PruebaClientes` conserva la prueba independiente del segundo avance.
 
 Para reproducir los tres casos principales manualmente, agregar primero un producto
@@ -122,6 +122,5 @@ agregar Arroz al carrito y presionar Enter al terminar:
 
 ## Entrega
 
-El archivo `Entrega_Final_Inventarios.txt` contiene el enlace a la versión final
-del proyecto. Es el archivo de texto que el representante del grupo debe subir al
-buzón correspondiente de Moodle.
+El representante del grupo debe subir a Moodle un archivo de texto `.txt` que
+contenga el enlace al repositorio: https://github.com/SilCG/GestionInventarios.

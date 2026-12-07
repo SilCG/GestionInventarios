@@ -242,7 +242,7 @@ public class Grafo {
 
         // Al inicio ningún vértice es alcanzable, excepto el origen (distancia 0)
         for (int i = 0; i < n; i++) {
-            distancias[i] = Double.MAX_VALUE; // "infinito"
+            distancias[i] = Double.POSITIVE_INFINITY; // permite también distancias finitas máximas
             anteriores[i] = -1;
         }
         distancias[inicio] = 0;
@@ -255,7 +255,7 @@ public class Grafo {
                     actual = i;
                 }
             }
-            if (distancias[actual] == Double.MAX_VALUE) {
+            if (distancias[actual] == Double.POSITIVE_INFINITY) {
                 break; // los que quedan no son alcanzables desde el origen
             }
             visitados[actual] = true;
@@ -270,7 +270,7 @@ public class Grafo {
                 }
             }
         }
-        if (distancias[fin] == Double.MAX_VALUE){
+        if (distancias[fin] == Double.POSITIVE_INFINITY){
             return null; // No existe camino entre las 2 ubicaciones
         }
 

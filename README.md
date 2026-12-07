@@ -94,18 +94,7 @@ ubicación o no se encuentra un camino representable. Dijkstra utiliza arreglos 
 distancias, predecesores y visitados; elige el vértice pendiente con menor distancia,
 relaja sus aristas y reconstruye el camino siguiendo los predecesores.
 
-## Pruebas
-
-```powershell
-javac -encoding UTF-8 -d build src/*.java tests/*.java
-java -cp build PruebaIntegracion
-java -cp build PruebaClientes
-```
-
-La suite de integración realiza 44 comprobaciones de mapa inicial, rutas, cola,
-registro automático de ubicaciones, validaciones y flujos del menú. Termina con
-`OK: 44 comprobaciones de integración.`; un incumplimiento genera `AssertionError`.
-`PruebaClientes` conserva la prueba independiente del segundo avance.
+## Casos de uso
 
 Para reproducir los tres casos principales manualmente, agregar primero un producto
 desde la opción 1 (por ejemplo Arroz, precio 1000, categoría Granos, sin vencimiento,
